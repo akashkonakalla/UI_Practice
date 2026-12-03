@@ -1,0 +1,52 @@
+<!-- *Javascript* :
+
+1.Create an array of 5 employee objects.
+Each employee should have:
+id, name, salary, department
+Requirements:
+Print all employee names.
+Find employees whose salary is greater than 30,000.
+Find the employee with the highest salary.
+Display employees from the Java department.
+Calculate the total salary of all employees. 
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Working with Objects</title>
+</head>
+<body>
+    <h1>Working with Objects in Javascript</h1>
+
+
+    <script>
+        const employees = [
+            { id: 1, name: "Akhil", salary: 45000, department: "Java" },
+            { id: 2, name: "Priya", salary: 32000, department: "HTML" },
+            { id: 3, name: "Rahul", salary: 28000, department: "Java" },
+            { id: 4, name: "Sneha", salary: 51000, department: "JavaScript" },
+            { id: 5, name: "Arun", salary: 37000, department: "Java" }
+        ];
+
+        console.log("Employee names:", employees.map(employee => employee.name));
+
+        const employeesAbove30000 = employees.filter(employee => employee.salary > 30000);
+        console.log("Employees earning more than 30,000:", employeesAbove30000);
+
+        const highestPaidEmployee = employees.reduce((highest, employee) =>
+            employee.salary > highest.salary ? employee : highest
+        );
+        console.log("Employee with the highest salary:", highestPaidEmployee);
+
+        const javaEmployees = employees.filter(employee => employee.department === "Java");
+        console.log("Employees in the Java department:", javaEmployees);
+
+        const totalSalary = employees.reduce((total, employee) => total + employee.salary, 0);
+        console.log("Total salary:", totalSalary);
+
+    </script>
+
+</body>
+</html>
